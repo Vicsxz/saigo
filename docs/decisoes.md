@@ -34,3 +34,11 @@
 - **Telas do lojista:** (1) modo edição nas mesmas telas da loja, com ações extras (adicionar/editar produto, ajustar estoque); (2) dashboard separada, administrativa, com gráficos de vendas.
 - **Por quê:** a loja é pequena, então um papel só basta. O modo edição reaproveita os componentes do cliente.
 - **Segurança:** o front só esconde as ações. Quem bloqueia de verdade é o back, que confere o papel em toda rota que altera dados.
+
+## 2026-12-12 – Preços em centavos
+- **Decisão:** todo preço é guardado como inteiro em centavos (ex.: 12990 = R$ 129,90) e só é convertido para reais na exibição, com `formatarPreco`.
+- **Por quê:** números decimais no computador têm erros de arredondamento (0.1 + 0.2 ≠ 0.3). Com inteiros, somas de carrinho e descontos são exatas.
+
+## 2026-12-12 – React Router no modo declarativo
+- **Decisão:** usar `<BrowserRouter>`, `<Routes>` e `<Route>`, sem loaders do modo data.
+- **Por quê:** quem busca dados é a camada `services`. Ter dois lugares fazendo isso confundiria.
