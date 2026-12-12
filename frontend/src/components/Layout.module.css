@@ -85,3 +85,12 @@
     padding-right: var(--espaco-4);
   }
 }
+
+.botaoLink {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}

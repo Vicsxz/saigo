@@ -18,6 +18,7 @@ function lerCarrinhoSalvo(): ItemCarrinho[] {
 
 export function CarrinhoProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemCarrinho[]>(lerCarrinhoSalvo);
+  const [aberta, setAberta] = useState(false);
 
   useEffect(() => {
     try {
@@ -39,8 +40,11 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
       remover: (produtoId, tamanho) =>
         setItens((atual) => regras.removerItem(atual, produtoId, tamanho)),
       esvaziar: () => setItens([]),
+      aberta,
+      abrir: () => setAberta(true),
+      fechar: () => setAberta(false),
     }),
-    [itens],
+    [itens, aberta],
   );
 
   return <CarrinhoContexto value={valor}>{children}</CarrinhoContexto>;

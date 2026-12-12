@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation, useSearchParams } from 'react-router';
 import { useCarrinho } from '../hooks/useCarrinho';
 import { CATEGORIAS } from '../utils/categorias';
+import { GavetaSacola } from './GavetaSacola';
 import estilos from './Layout.module.css';
 
 const LINKS = [
@@ -15,7 +16,7 @@ const LINKS = [
 export function Layout() {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
-  const { quantidadeTotal } = useCarrinho();
+  const { quantidadeTotal, abrir } = useCarrinho();
   const ehHome = pathname === '/';
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
 
@@ -48,15 +49,17 @@ export function Layout() {
           <Link to="/conta" className={estilos.link}>
             Conta
           </Link>
-          <Link to="/carrinho" className={estilos.link}>
+          <button type="button" className={`${estilos.link} ${estilos.botaoLink}`} onClick={abrir}>
             Sacola ({quantidadeTotal})
-          </Link>
+          </button>
         </div>
       </header>
 
       <main className={ehHome ? estilos.conteudoHome : estilos.conteudo}>
         <Outlet />
       </main>
+
+      <GavetaSacola />
     </>
   );
 }

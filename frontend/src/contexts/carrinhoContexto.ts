@@ -13,6 +13,9 @@ export interface ValorCarrinho {
   ) => void;
   remover: (produtoId: string, tamanho: Tamanho) => void;
   esvaziar: () => void;
+  aberta: boolean;
+  abrir: () => void;
+  fechar: () => void;
 }
 
 export const CarrinhoContexto = createContext<ValorCarrinho | null>(null);

@@ -56,3 +56,18 @@ textarea {
   outline: 1px solid var(--cor-destaque);
   outline-offset: 3px;
 }
+
+/* Com a gaveta aberta, a página de trás não rola. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Quem pede menos movimento no sistema não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

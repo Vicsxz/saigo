@@ -57,3 +57,9 @@ export async function arquivarProduto(id: string): Promise<Produto> {
 export async function definirEstoque(id: string, estoque: EstoquePorTamanho): Promise<Produto> {
   return atualizarProduto(id, { estoque });
 }
+
+/** Busca vários produtos de uma vez (usado pela sacola). Inclui arquivados: quem decide o que mostrar é a tela. */
+export async function buscarProdutosPorIds(ids: string[]): Promise<Produto[]> {
+  const resultado = banco.produtos.filter((p) => ids.includes(p.id));
+  return simularRede(resultado);
+}

@@ -30,3 +30,7 @@
   --altura-nav: 64px;
   --largura-max: 1320px;
 }
+
+:root {
+  --cor-veu: rgb(26 26 26 / 0.45); /* fundo escurecido atrás da gaveta */
+}

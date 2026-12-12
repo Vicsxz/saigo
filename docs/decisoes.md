@@ -62,3 +62,8 @@
 - **Decisão:** a sacola fica num Context (`CarrinhoProvider`) e é salva no `localStorage`. Cada linha é produto + tamanho e guarda só o id, a quantidade e o tamanho.
 - **Por quê:** visitante pode montar a sacola sem login, e ela sobrevive a recarregar a página. Os dados lidos do `localStorage` são validados (`ehItemCarrinho`) porque podem estar corrompidos.
 - **Estoque:** o front limita a quantidade ao estoque do tamanho só por conforto; o back confere de novo ao finalizar o pedido.
+
+## 2026-12-12 – Sacola em gaveta lateral
+- **Decisão:** a sacola abre numa gaveta lateral (`<dialog>` nativo com `showModal()`) em vez de uma página. "Adicionar à sacola" abre a gaveta; "Finalizar compra" leva à página de checkout.
+- **Por quê:** passa sensação de loja premium e o cliente confere a sacola sem sair da página. O `<dialog>` nativo já entrega fundo escurecido, Esc para fechar e foco preso, sem biblioteca.
+- **Dados atualizados:** a gaveta busca os produtos toda vez que abre, então preço e estoque são sempre os atuais.

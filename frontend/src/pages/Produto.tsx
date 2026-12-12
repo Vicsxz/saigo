@@ -23,9 +23,8 @@ export function PaginaProduto() {
 }
 
 function DetalheProduto({ produto }: { produto: Produto }) {
-  const { itens, adicionar } = useCarrinho();
+  const { itens, adicionar, abrir } = useCarrinho();
   const [tamanho, setTamanho] = useState<Tamanho | null>(null);
-  const [mensagem, setMensagem] = useState<string | null>(null);
 
   const esgotado = estaEsgotado(produto);
   const limite = tamanho ? produto.estoque[tamanho] : 0;
@@ -37,15 +36,10 @@ function DetalheProduto({ produto }: { produto: Produto }) {
   else if (!tamanho) textoBotao = 'Selecione um tamanho';
   else if (atingiuLimite) textoBotao = 'Todas as unidades já estão na sacola';
 
-  function escolherTamanho(novo: Tamanho) {
-    setTamanho(novo);
-    setMensagem(null);
-  }
-
   function adicionarNaSacola() {
     if (!tamanho || atingiuLimite) return;
     adicionar({ produtoId: produto.id, tamanho, quantidade: 1 }, limite);
-    setMensagem('Adicionado à sacola.');
+    abrir();
   }
 
   return (
@@ -87,7 +81,7 @@ function DetalheProduto({ produto }: { produto: Produto }) {
                   }
                   disabled={produto.estoque[t] === 0}
                   aria-pressed={escolhido}
-                  onClick={() => escolherTamanho(t)}
+                  onClick={() => setTamanho(t)}
                 >
                   {t}
                 </button>
@@ -105,13 +99,6 @@ function DetalheProduto({ produto }: { produto: Produto }) {
         <Botao largo onClick={adicionarNaSacola} disabled={esgotado || !tamanho || atingiuLimite}>
           {textoBotao}
         </Botao>
-
-        {mensagem && (
-          <p className={estilos.mensagem} role="status">
-            {mensagem}
-            <Link to="/carrinho">Ver sacola</Link>
-          </p>
-        )}
       </div>
     </article>
   );
