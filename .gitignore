@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Variáveis de ambiente (senhas, chaves, URL do banco)
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+*.log
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
