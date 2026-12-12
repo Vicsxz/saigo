@@ -1,0 +1,32 @@
+/* Tokens de função: as telas usam só estas variáveis, nunca cores diretas. */
+:root {
+  color-scheme: light;
+
+  --cor-fundo: #f5f3ef;
+  --cor-superficie: #ebe7e0;
+  --cor-texto: #1a1a1a;
+  --cor-texto-suave: #6b6660;
+  --cor-borda: #d9d4cb;
+  --cor-destaque: #5e1224; /* vinho */
+  --cor-sobre-destaque: #f5f3ef;
+  --cor-erro: #9b1c1c;
+  --cor-sobre-foto: #f5f3ef;
+  --cor-placeholder-foto: #2b2826;
+  --cor-nav-blend: #ffffff; /* precisa ser branco puro para o efeito difference */
+
+  --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+
+  --altura-aviso: 32px;
+  --altura-nav: 64px;
+  --largura-max: 1320px;
+}

@@ -42,3 +42,18 @@
 ## 2026-12-12 – React Router no modo declarativo
 - **Decisão:** usar `<BrowserRouter>`, `<Routes>` e `<Route>`, sem loaders do modo data.
 - **Por quê:** quem busca dados é a camada `services`. Ter dois lugares fazendo isso confundiria.
+
+## 2026-12-12 – Identidade visual
+- **Decisão:** estilo minimalista e editorial, com sensação de exclusividade. Fundo off-white quente, texto quase preto, vinho (#5e1224) como única cor de destaque, usado com moderação. Títulos em Cormorant Garamond (serifa), interface em Inter (sans, maiúscula e espaçada).
+- **Formas:** tudo quadrado, sem bordas arredondadas.
+- **Por quê:** referências de lojas de moda de luxo. O vinho em poucos pontos reforça a exclusividade.
+- **Tema:** só claro por enquanto (identidade editorial clara); tema escuro fica como extra.
+- **Fontes:** instaladas via Fontsource (npm), sem depender do Google Fonts.
+
+## 2026-12-12 – Navbar fixa transparente
+- **Decisão:** navbar `position: fixed`, transparente, com `mix-blend-mode: difference` e texto branco.
+- **Por quê:** o texto inverte a cor do que está atrás, então contrasta sozinho sobre fotos escuras e fundo claro, sem JavaScript.
+
+## 2026-12-12 – Home separada da loja
+- **Decisão:** `/` é a vitrine (foto grande, categorias, novidades) e `/loja` é a grade completa com filtro de categoria na URL (`?categoria=...`), validado por `ehCategoria`.
+- **Por quê:** segue as referências e permite compartilhar o link filtrado.

@@ -1,0 +1,133 @@
+.hero {
+  display: flex;
+  align-items: flex-end;
+  height: calc(100vh - var(--altura-aviso));
+  min-height: 560px;
+  padding: var(--espaco-16) var(--espaco-8);
+  background: var(--cor-placeholder-foto) url('/hero.jpg') center / cover no-repeat;
+  color: var(--cor-sobre-foto);
+}
+
+.heroTexto {
+  max-width: 760px;
+}
+
+.sobretitulo {
+  margin: 0 0 var(--espaco-4);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.heroTitulo {
+  margin-bottom: var(--espaco-8);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.secao {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: var(--espaco-16) var(--espaco-8) 0;
+}
+
+.secao:last-child {
+  padding-bottom: var(--espaco-16);
+}
+
+.categorias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-4);
+}
+
+.categoria {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  padding: var(--espaco-6);
+  background-color: var(--cor-placeholder-foto);
+  background-size: cover;
+  background-position: center;
+  color: var(--cor-sobre-foto);
+}
+
+.categoriaNome {
+  font-family: var(--fonte-titulo);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.categoria:hover .categoriaNome {
+  border-bottom-color: currentColor;
+}
+
+.secaoTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--espaco-8);
+}
+
+.secaoTitulo {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.verTudo {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: color 0.25s;
+}
+
+.verTudo:hover {
+  color: var(--cor-destaque);
+}
+
+.aviso {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.grade {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-12) var(--espaco-4);
+}
+
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--espaco-8) var(--espaco-4);
+  }
+
+  .secao {
+    padding: var(--espaco-12) var(--espaco-4) 0;
+  }
+
+  .categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .categoria {
+    aspect-ratio: 16 / 9;
+  }
+}

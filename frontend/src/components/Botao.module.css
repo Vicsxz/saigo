@@ -1,0 +1,40 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--espaco-8);
+  border: 1px solid;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.escuro {
+  background: var(--cor-texto);
+  border-color: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+.escuro:hover {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.claro {
+  background: transparent;
+  border-color: var(--cor-sobre-foto);
+  color: var(--cor-sobre-foto);
+}
+
+.claro:hover {
+  background: var(--cor-sobre-foto);
+  color: var(--cor-texto);
+}
