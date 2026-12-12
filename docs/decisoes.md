@@ -57,3 +57,8 @@
 ## 2026-12-12 – Home separada da loja
 - **Decisão:** `/` é a vitrine (foto grande, categorias, novidades) e `/loja` é a grade completa com filtro de categoria na URL (`?categoria=...`), validado por `ehCategoria`.
 - **Por quê:** segue as referências e permite compartilhar o link filtrado.
+
+## 2026-12-12 – Sacola no navegador
+- **Decisão:** a sacola fica num Context (`CarrinhoProvider`) e é salva no `localStorage`. Cada linha é produto + tamanho e guarda só o id, a quantidade e o tamanho.
+- **Por quê:** visitante pode montar a sacola sem login, e ela sobrevive a recarregar a página. Os dados lidos do `localStorage` são validados (`ehItemCarrinho`) porque podem estar corrompidos.
+- **Estoque:** o front limita a quantidade ao estoque do tamanho só por conforto; o back confere de novo ao finalizar o pedido.

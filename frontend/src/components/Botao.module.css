@@ -38,3 +38,13 @@
   background: var(--cor-sobre-foto);
   color: var(--cor-texto);
 }
+
+.largo {
+  width: 100%;
+}
+
+.botao:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -1,0 +1,177 @@
+.produto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--espaco-16);
+  align-items: start;
+}
+
+.galeria {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.foto,
+.semFoto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--cor-superficie);
+}
+
+.semFoto {
+  display: grid;
+  place-items: center;
+  color: var(--cor-texto-suave);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.info {
+  position: sticky;
+  top: calc(var(--altura-aviso) + var(--altura-nav) + var(--espaco-8));
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+}
+
+.categoria,
+.rotulo {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.categoria {
+  color: var(--cor-texto-suave);
+  transition: color 0.25s;
+}
+
+.categoria:hover {
+  color: var(--cor-destaque);
+}
+
+.nome {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.preco {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.descricao {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--cor-texto-suave);
+}
+
+.tamanhos {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rotulo {
+  padding: 0;
+  margin-bottom: var(--espaco-3);
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.tamanho {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.tamanho:hover:not(:disabled) {
+  border-color: var(--cor-texto);
+}
+
+.escolhido {
+  background: var(--cor-texto);
+  border-color: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+.tamanho:disabled {
+  color: var(--cor-texto-suave);
+  text-decoration: line-through;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pouco {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.mensagem {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.mensagem a {
+  margin-left: var(--espaco-2);
+  border-bottom: 1px solid currentColor;
+  transition: color 0.25s;
+}
+
+.mensagem a:hover {
+  color: var(--cor-destaque);
+}
+
+.aviso {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.erro {
+  color: var(--cor-erro);
+}
+
+@media (max-width: 900px) {
+  .produto {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-8);
+  }
+
+  .info {
+    position: static;
+  }
+
+  /* No celular, as fotos viram um carrossel que desliza para o lado. */
+  .galeria {
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .foto,
+  .semFoto {
+    scroll-snap-align: start;
+  }
+}
