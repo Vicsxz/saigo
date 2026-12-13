@@ -43,10 +43,11 @@
 }
 
 .nome {
-  margin-top: var(--espaco-4);
+  margin-top: var(--espaco-3);
   font-family: var(--fonte-texto);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
+  line-height: 1.5;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: color 0.25s;
@@ -58,6 +59,17 @@
 
 .preco {
   margin: var(--espaco-1) 0 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--cor-texto-suave);
+}
+
+@media (max-width: 600px) {
+  .nome {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+
+  .preco {
+    font-size: 0.74rem;
+  }
 }

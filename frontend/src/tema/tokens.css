@@ -14,7 +14,7 @@
   --cor-placeholder-foto: #2b2826;
   --cor-nav-blend: #ffffff; /* precisa ser branco puro para o efeito difference */
 
-  --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-titulo: 'Bodoni Moda', Didot, Georgia, serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
 
   --espaco-1: 4px;
@@ -33,4 +33,11 @@
 
 :root {
   --cor-veu: rgb(26 26 26 / 0.45); /* fundo escurecido atrás da gaveta */
+}
+
+/* No celular a navbar é mais baixa. */
+@media (max-width: 768px) {
+  :root {
+    --altura-nav: 56px;
+  }
 }

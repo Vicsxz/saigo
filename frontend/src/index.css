@@ -1,7 +1,7 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
-@import '@fontsource/cormorant-garamond/400.css';
-@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/bodoni-moda/400.css';
+@import '@fontsource/bodoni-moda/400-italic.css';
 @import './tema/tokens.css';
 
 *,
@@ -57,7 +57,7 @@ textarea {
   outline-offset: 3px;
 }
 
-/* Com a gaveta aberta, a página de trás não rola. */
+/* Com uma gaveta aberta, a página de trás não rola. */
 html:has(dialog[open]) {
   overflow: hidden;
 }

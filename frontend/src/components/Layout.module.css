@@ -1,3 +1,5 @@
+/* ---------- Faixa vinho ---------- */
+
 .aviso {
   position: fixed;
   inset: 0 0 auto;
@@ -6,12 +8,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 var(--espaco-4);
   background: var(--cor-destaque);
   color: var(--cor-sobre-destaque);
   font-size: 0.62rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
+
+/* ---------- Navbar transparente ---------- */
 
 .cabecalho {
   position: fixed;
@@ -30,6 +36,7 @@
 
 .grupo {
   display: flex;
+  align-items: center;
   gap: var(--espaco-6);
 }
 
@@ -38,12 +45,16 @@
 }
 
 .link {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  cursor: pointer;
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
   transition: border-color 0.25s;
 }
 
@@ -54,10 +65,24 @@
 
 .logo {
   font-family: var(--fonte-titulo);
-  font-size: 2rem;
+  font-size: 1.75rem;
   line-height: 1;
-  letter-spacing: 0.02em;
 }
+
+.botaoIcone {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: calc(-1 * var(--espaco-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Conteúdo ---------- */
 
 .conteudo {
   max-width: var(--largura-max);
@@ -70,27 +95,40 @@
   padding-top: var(--altura-aviso);
 }
 
-@media (max-width: 700px) {
-  .cabecalho {
-    grid-template-columns: auto 1fr;
-    padding: 0 var(--espaco-4);
-  }
+/* ---------- Tablet ---------- */
 
-  .esquerda {
-    display: none;
+@media (max-width: 1024px) {
+  .cabecalho {
+    padding: 0 var(--espaco-6);
   }
 
   .conteudo {
-    padding-left: var(--espaco-4);
-    padding-right: var(--espaco-4);
+    padding-left: var(--espaco-6);
+    padding-right: var(--espaco-6);
   }
 }
 
-.botaoLink {
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: inherit;
-  cursor: pointer;
+/* ---------- Celular: menu | logo | sacola ---------- */
+
+@media (max-width: 768px) {
+  .cabecalho {
+    padding: 0 var(--espaco-4);
+  }
+
+  .soDesktop {
+    display: none;
+  }
+
+  .botaoIcone {
+    display: grid;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .conteudo {
+    padding: calc(var(--altura-aviso) + var(--altura-nav) + var(--espaco-8)) var(--espaco-4)
+      var(--espaco-12);
+  }
 }

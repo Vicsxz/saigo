@@ -8,6 +8,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.2em;
+  text-align: center;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -43,8 +44,10 @@
   width: 100%;
 }
 
+/* Desativado: vira só contorno, sem o cinza "lavado". */
 .botao:disabled {
-  opacity: 0.35;
+  background: transparent;
+  border-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
   cursor: not-allowed;
-  pointer-events: none;
 }

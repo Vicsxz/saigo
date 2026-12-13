@@ -1,19 +1,20 @@
+/* Metade da tela para as fotos, metade para as informações. */
 .produto {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--espaco-16);
+  grid-template-columns: 1fr 1fr;
   align-items: start;
 }
 
+/* Fotos empilhadas, cada uma com a altura da tela, encostadas na borda esquerda. */
 .galeria {
   display: grid;
-  gap: var(--espaco-4);
+  gap: 2px;
 }
 
 .foto,
 .semFoto {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: calc(100svh - var(--altura-aviso));
   object-fit: cover;
   background: var(--cor-superficie);
 }
@@ -27,12 +28,24 @@
   text-transform: uppercase;
 }
 
+/* As informações ficam paradas enquanto as fotos rolam ao lado. */
 .info {
   position: sticky;
-  top: calc(var(--altura-aviso) + var(--altura-nav) + var(--espaco-8));
+  top: var(--altura-aviso);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--espaco-6);
+  min-height: calc(100svh - var(--altura-aviso));
+  max-width: 560px;
+  padding: calc(var(--altura-nav) + var(--espaco-8)) var(--espaco-16) var(--espaco-12);
+}
+
+/* Estados (carregando, erro, não encontrado) com o espaço da navbar. */
+.estado {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: calc(var(--altura-nav) + var(--espaco-12)) var(--espaco-8) var(--espaco-16);
 }
 
 .categoria,
@@ -52,8 +65,8 @@
 }
 
 .nome {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
 }
 
 .preco {
@@ -126,21 +139,6 @@
   color: var(--cor-destaque);
 }
 
-.mensagem {
-  margin: 0;
-  font-size: 0.8rem;
-}
-
-.mensagem a {
-  margin-left: var(--espaco-2);
-  border-bottom: 1px solid currentColor;
-  transition: color 0.25s;
-}
-
-.mensagem a:hover {
-  color: var(--cor-destaque);
-}
-
 .aviso {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
@@ -152,26 +150,51 @@
   color: var(--cor-erro);
 }
 
-@media (max-width: 900px) {
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .info {
+    padding-left: var(--espaco-8);
+    padding-right: var(--espaco-8);
+  }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 600px) {
   .produto {
     grid-template-columns: 1fr;
-    gap: var(--espaco-8);
   }
 
-  .info {
-    position: static;
-  }
-
-  /* No celular, as fotos viram um carrossel que desliza para o lado. */
+  /* Fotos de ponta a ponta, deslizando para o lado. */
   .galeria {
-    grid-auto-flow: column;
-    grid-auto-columns: 85%;
+    display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
   .foto,
   .semFoto {
+    flex: 0 0 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
     scroll-snap-align: start;
+  }
+
+  .info {
+    position: static;
+    min-height: 0;
+    max-width: none;
+    gap: var(--espaco-4);
+    padding: var(--espaco-6) var(--espaco-4) var(--espaco-12);
+  }
+
+  .tamanhos {
+    margin-top: var(--espaco-2);
+  }
+
+  .estado {
+    padding: calc(var(--altura-nav) + var(--espaco-8)) var(--espaco-4) var(--espaco-12);
   }
 }

@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { Link, Outlet, useLocation, useSearchParams } from 'react-router';
 import { useCarrinho } from '../hooks/useCarrinho';
 import { CATEGORIAS } from '../utils/categorias';
 import { GavetaSacola } from './GavetaSacola';
+import { IconeMenu } from './icones/IconeMenu';
 import estilos from './Layout.module.css';
+import { MenuMobile } from './MenuMobile';
 
 const LINKS = [
   { valor: 'todas', rotulo: 'Tudo', para: '/loja' },
@@ -17,48 +20,69 @@ export function Layout() {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
   const { quantidadeTotal, abrir } = useCarrinho();
-  const ehHome = pathname === '/';
+  const [menuAberto, setMenuAberto] = useState(false);
+  const telaCheia = pathname === '/' || pathname.startsWith('/produto/');
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
 
   return (
     <>
-      <div className={estilos.aviso}>Peças archive · Estoque limitado, sem reposição</div>
+      <div className={estilos.aviso}>
+        <span>Peças archive</span>
+        <span className={estilos.soDesktop}>&nbsp;· Estoque limitado, sem reposição</span>
+      </div>
 
       <header className={estilos.cabecalho}>
-        <nav className={`${estilos.grupo} ${estilos.esquerda}`} aria-label="Categorias">
-          {LINKS.map((link) => {
-            const ativo = link.valor === categoriaAtual;
-            return (
-              <Link
-                key={link.valor}
-                to={link.para}
-                className={ativo ? `${estilos.link} ${estilos.ativo}` : estilos.link}
-                aria-current={ativo ? 'page' : undefined}
-              >
-                {link.rotulo}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className={estilos.grupo}>
+          <button
+            type="button"
+            className={estilos.botaoIcone}
+            onClick={() => setMenuAberto(true)}
+            aria-label="Abrir menu"
+          >
+            <IconeMenu />
+          </button>
+
+          <nav className={`${estilos.grupo} ${estilos.soDesktop}`} aria-label="Categorias">
+            {LINKS.map((link) => {
+              const ativo = link.valor === categoriaAtual;
+              return (
+                <Link
+                  key={link.valor}
+                  to={link.para}
+                  className={ativo ? `${estilos.link} ${estilos.ativo}` : estilos.link}
+                  aria-current={ativo ? 'page' : undefined}
+                >
+                  {link.rotulo}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
         <Link to="/" className={estilos.logo}>
           saigo
         </Link>
 
         <div className={`${estilos.grupo} ${estilos.direita}`}>
-          <Link to="/conta" className={estilos.link}>
+          <Link to="/conta" className={`${estilos.link} ${estilos.soDesktop}`}>
             Conta
           </Link>
-          <button type="button" className={`${estilos.link} ${estilos.botaoLink}`} onClick={abrir}>
+          <button type="button" className={estilos.link} onClick={abrir}>
             Sacola ({quantidadeTotal})
           </button>
         </div>
       </header>
 
-      <main className={ehHome ? estilos.conteudoHome : estilos.conteudo}>
+      <main className={telaCheia ? estilos.conteudoHome : estilos.conteudo}>
         <Outlet />
       </main>
 
+      <MenuMobile
+        aberto={menuAberto}
+        onFechar={() => setMenuAberto(false)}
+        links={LINKS}
+        ativo={categoriaAtual}
+      />
       <GavetaSacola />
     </>
   );

@@ -1,0 +1,128 @@
+.menu {
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+  width: min(380px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.menu[open] {
+  animation: entrar 0.35s ease;
+}
+
+.menu::backdrop {
+  background: var(--cor-veu);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 var(--espaco-4) var(--espaco-8);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--altura-aviso) + var(--altura-nav));
+  padding-top: var(--altura-aviso);
+  margin-bottom: var(--espaco-8);
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.fechar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: calc(-1 * var(--espaco-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.fechar:hover {
+  color: var(--cor-destaque);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.lista li {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--espaco-4) 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  transition: color 0.25s;
+}
+
+.link::after {
+  content: '→';
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.link:hover,
+.ativo {
+  color: var(--cor-destaque);
+}
+
+.rodape {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.secundario {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.secundario:hover {
+  color: var(--cor-destaque);
+}
+
+.assinatura {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}

@@ -1,8 +1,10 @@
+/* ---------- Foto principal ---------- */
+
 .hero {
   display: flex;
   align-items: flex-end;
-  height: calc(100vh - var(--altura-aviso));
-  min-height: 560px;
+  height: calc(100svh - var(--altura-aviso));
+  min-height: 520px;
   padding: var(--espaco-16) var(--espaco-8);
   background: var(--cor-placeholder-foto) url('/hero.jpg') center / cover no-repeat;
   color: var(--cor-sobre-foto);
@@ -21,9 +23,12 @@
 
 .heroTitulo {
   margin-bottom: var(--espaco-8);
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
+
+/* ---------- Seções ---------- */
 
 .secao {
   max-width: var(--largura-max);
@@ -35,38 +40,6 @@
   padding-bottom: var(--espaco-16);
 }
 
-.categorias {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--espaco-4);
-}
-
-.categoria {
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 3 / 4;
-  padding: var(--espaco-6);
-  background-color: var(--cor-placeholder-foto);
-  background-size: cover;
-  background-position: center;
-  color: var(--cor-sobre-foto);
-}
-
-.categoriaNome {
-  font-family: var(--fonte-titulo);
-  font-size: 2.25rem;
-  line-height: 1.1;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
-}
-
-.categoria:hover .categoriaNome {
-  border-bottom-color: currentColor;
-}
-
 .secaoTopo {
   display: flex;
   align-items: baseline;
@@ -75,7 +48,7 @@
 }
 
 .secaoTitulo {
-  font-size: 2.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1;
 }
 
@@ -99,6 +72,53 @@
   color: var(--cor-texto-suave);
 }
 
+/* ---------- Categorias ---------- */
+
+.categorias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-4);
+}
+
+.categoria {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  padding: var(--espaco-6);
+  background-color: var(--cor-placeholder-foto);
+  background-size: cover;
+  background-position: center;
+  color: var(--cor-sobre-foto);
+}
+
+/* Degradê embaixo: o nome continua legível sobre qualquer foto. */
+.categoria::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to top, var(--cor-veu), transparent);
+}
+
+.categoriaNome {
+  position: relative;
+  z-index: 1;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.1;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.categoria:hover .categoriaNome {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- Novidades ---------- */
+
 .grade {
   list-style: none;
   margin: 0;
@@ -108,26 +128,59 @@
   gap: var(--espaco-12) var(--espaco-4);
 }
 
-@media (max-width: 900px) {
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .hero,
+  .secao {
+    padding-left: var(--espaco-6);
+    padding-right: var(--espaco-6);
+  }
+
   .grade {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+/* ---------- Celular ---------- */
+
+@media (max-width: 768px) {
   .hero {
-    padding: var(--espaco-8) var(--espaco-4);
+    padding: var(--espaco-8) var(--espaco-4) var(--espaco-12);
   }
 
   .secao {
     padding: var(--espaco-12) var(--espaco-4) 0;
   }
 
+  .secao:last-child {
+    padding-bottom: var(--espaco-12);
+  }
+}
+
+@media (max-width: 600px) {
+  /* Categorias viram um carrossel que desliza para o lado, encostando nas bordas da tela. */
   .categorias {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: var(--espaco-3);
+    margin: 0 calc(-1 * var(--espaco-4));
+    padding: 0 var(--espaco-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--espaco-4);
+    scrollbar-width: none;
+  }
+
+  .categorias li {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
   }
 
   .categoria {
-    aspect-ratio: 16 / 9;
+    padding: var(--espaco-4);
+  }
+
+  .grade {
+    gap: var(--espaco-8) var(--espaco-3);
   }
 }

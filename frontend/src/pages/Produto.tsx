@@ -15,9 +15,15 @@ export function PaginaProduto() {
   const { id } = useParams();
   const { produto, carregando, erro } = useProduto(id);
 
-  if (carregando) return <p className={estilos.aviso}>Carregando…</p>;
-  if (erro) return <p className={estilos.erro}>{erro}</p>;
-  if (!produto || produto.arquivado) return <NaoEncontrada />;
+  if (carregando) return <p className={`${estilos.estado} ${estilos.aviso}`}>Carregando…</p>;
+  if (erro) return <p className={`${estilos.estado} ${estilos.erro}`}>{erro}</p>;
+  if (!produto || produto.arquivado) {
+    return (
+      <div className={estilos.estado}>
+        <NaoEncontrada />
+      </div>
+    );
+  }
 
   return <DetalheProduto key={produto.id} produto={produto} />;
 }

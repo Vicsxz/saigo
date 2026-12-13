@@ -67,3 +67,12 @@
 - **Decisão:** a sacola abre numa gaveta lateral (`<dialog>` nativo com `showModal()`) em vez de uma página. "Adicionar à sacola" abre a gaveta; "Finalizar compra" leva à página de checkout.
 - **Por quê:** passa sensação de loja premium e o cliente confere a sacola sem sair da página. O `<dialog>` nativo já entrega fundo escurecido, Esc para fechar e foco preso, sem biblioteca.
 - **Dados atualizados:** a gaveta busca os produtos toda vez que abre, então preço e estoque são sempre os atuais.
+
+## 2026-12-13 – Responsividade
+- **Decisão:** três faixas de largura: celular (até 600px), navbar mobile (até 768px) e tablet (até 1024px). Toda tela é conferida em 375, 768 e 1280px antes do commit, e toda tela nova já vem com o CSS do celular.
+- **Celular:** cabeçalho com menu (gaveta pela esquerda, lista editorial), logo centralizado e sacola. Catálogo em 2 colunas, categorias da home em carrossel, fotos do produto de ponta a ponta. Altura da home em `svh`.
+- **Por quê:** a maior parte do tráfego de lojas de moda vem do celular.
+
+## 2026-12-13 – Troca da fonte de títulos
+- **Decisão:** Cormorant Garamond → Bodoni Moda.
+- **Por quê:** a versão da Cormorant no Fontsource posiciona errado o acento circunflexo ("Tênis"). A Bodoni Moda é uma Didone de alto contraste, o mesmo estilo das referências de luxo.
