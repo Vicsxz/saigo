@@ -1,0 +1,118 @@
+/* A tela tem exatamente a altura da janela: a imagem fica sempre inteira
+   e, se o formulário for maior que a tela, só a metade dele rola. */
+.tela {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---------- Metade da imagem ---------- */
+
+.imagem {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--espaco-8);
+  background-color: var(--cor-placeholder-foto);
+  background-image: linear-gradient(to top, var(--cor-veu), transparent 55%), url('/acesso.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--cor-sobre-foto);
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.logo {
+  align-self: flex-start;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.frase {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.05;
+}
+
+/* ---------- Metade do formulário ---------- */
+
+.painel {
+  width: 50%;
+  height: 100%;
+  margin-left: 50%;
+  display: flex;
+  justify-content: center;
+  overflow-y: auto;
+  padding: var(--espaco-12) var(--espaco-8);
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.conteudo {
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0; /* centraliza na altura, mas começa do topo se não couber */
+  animation: aparecer 0.5s ease 0.3s both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Cadastro: imagem vai para a direita, formulário para a esquerda ---------- */
+
+.cadastro .imagem {
+  transform: translateX(100%);
+}
+
+.cadastro .painel {
+  transform: translateX(-100%);
+}
+
+/* ---------- Celular: imagem vira uma faixa no topo, sem troca de lado ---------- */
+
+@media (max-width: 768px) {
+  .tela {
+    height: auto;
+    overflow: visible;
+  }
+
+  .imagem,
+  .cadastro .imagem {
+    position: relative;
+    width: 100%;
+    height: 32svh;
+    min-height: 200px;
+    padding: var(--espaco-4);
+    transform: none;
+  }
+
+  .frase {
+    font-size: 1.75rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .painel,
+  .cadastro .painel {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    margin-left: 0;
+    padding: var(--espaco-8) var(--espaco-4) var(--espaco-12);
+    transform: none;
+  }
+}

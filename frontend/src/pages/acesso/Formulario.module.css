@@ -1,0 +1,76 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+}
+
+.voltar {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+  transition: color 0.25s;
+}
+
+.voltar:hover {
+  color: var(--cor-destaque);
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.titulo {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+}
+
+.erroGeral {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  font-size: 0.8rem;
+}
+
+.alternar {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.alternar a {
+  margin-left: var(--espaco-1);
+  color: var(--cor-texto);
+  border-bottom: 1px solid currentColor;
+  transition: color 0.25s;
+}
+
+.alternar a:hover {
+  color: var(--cor-destaque);
+}
+
+@media (max-width: 768px) {
+  .voltar {
+    display: none; /* no celular o logo na faixa da imagem já volta para a loja */
+  }
+
+  .form {
+    gap: var(--espaco-6);
+  }
+}

@@ -1,0 +1,37 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.rotulo {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.entrada {
+  width: 100%;
+  padding: var(--espaco-2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: 1rem; /* 16px: abaixo disso o iPhone dá zoom ao tocar no campo */
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.entrada:focus {
+  border-bottom-color: var(--cor-texto);
+}
+
+.entrada[aria-invalid='true'] {
+  border-bottom-color: var(--cor-destaque);
+}
+
+.erro {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--cor-destaque);
+}

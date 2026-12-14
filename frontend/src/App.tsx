@@ -1,22 +1,46 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
+import { RotaProtegida } from './components/RotaProtegida';
+import { AutenticacaoProvider } from './contexts/AutenticacaoProvider';
 import { CarrinhoProvider } from './contexts/CarrinhoProvider';
+import { FormCadastro } from './pages/acesso/FormCadastro';
+import { FormEntrar } from './pages/acesso/FormEntrar';
+import { TelaAcesso } from './pages/acesso/TelaAcesso';
 import { Catalogo } from './pages/Catalogo';
+import { Conta } from './pages/Conta';
 import { Home } from './pages/Home';
 import { NaoEncontrada } from './pages/NaoEncontrada';
 import { PaginaProduto } from './pages/Produto';
 
 export default function App() {
   return (
-    <CarrinhoProvider>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="loja" element={<Catalogo />} />
-          <Route path="produto/:id" element={<PaginaProduto />} />
-          <Route path="*" element={<NaoEncontrada />} />
-        </Route>
-      </Routes>
-    </CarrinhoProvider>
+    <AutenticacaoProvider>
+      <CarrinhoProvider>
+        <Routes>
+          {/* Loja: com faixa vinho, navbar e sacola */}
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="loja" element={<Catalogo />} />
+            <Route path="produto/:id" element={<PaginaProduto />} />
+            <Route
+              path="conta"
+              element={
+                <RotaProtegida papel="cliente">
+                  <Conta />
+                </RotaProtegida>
+              }
+            />
+            <Route path="*" element={<NaoEncontrada />} />
+          </Route>
+
+          {/* Acesso: tela dividida, sem navbar */}
+          <Route element={<TelaAcesso />}>
+            <Route path="entrar" element={<FormEntrar papel="cliente" />} />
+            <Route path="cadastrar" element={<FormCadastro />} />
+            <Route path="lojista/entrar" element={<FormEntrar papel="lojista" />} />
+          </Route>
+        </Routes>
+      </CarrinhoProvider>
+    </AutenticacaoProvider>
   );
 }
