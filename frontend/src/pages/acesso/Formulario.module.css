@@ -66,10 +66,6 @@
 }
 
 @media (max-width: 768px) {
-  .voltar {
-    display: none; /* no celular o logo na faixa da imagem já volta para a loja */
-  }
-
   .form {
     gap: var(--espaco-6);
   }
