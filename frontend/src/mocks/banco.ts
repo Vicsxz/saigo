@@ -1,7 +1,9 @@
+import type { Pedido } from '../types';
 import { produtosIniciais } from './produtos';
 import { usuariosIniciais, type UsuarioMock } from './usuarios';
 
 const CHAVE_USUARIOS = 'saigo:mock-usuarios';
+const CHAVE_PEDIDOS = 'saigo:mock-pedidos';
 
 /** Usuários sobrevivem a recarregar a página, para a conta criada não sumir no F5. */
 function lerUsuariosSalvos(): UsuarioMock[] {
@@ -14,10 +16,22 @@ function lerUsuariosSalvos(): UsuarioMock[] {
   return structuredClone(usuariosIniciais);
 }
 
+/** Pedidos também sobrevivem ao F5, para o histórico da "Minha conta" não sumir. */
+function lerPedidosSalvos(): Pedido[] {
+  try {
+    const texto = localStorage.getItem(CHAVE_PEDIDOS);
+    if (texto) return JSON.parse(texto) as Pedido[];
+  } catch {
+    // Sem localStorage: começa sem pedidos.
+  }
+  return [];
+}
+
 /** As "tabelas" do pseudo banco. Produtos vivem só na memória: recarregar volta ao início. */
 export const banco = {
   produtos: structuredClone(produtosIniciais),
   usuarios: lerUsuariosSalvos(),
+  pedidos: lerPedidosSalvos(),
 };
 
 export function salvarUsuarios(): void {
@@ -28,10 +42,19 @@ export function salvarUsuarios(): void {
   }
 }
 
+export function salvarPedidos(): void {
+  try {
+    localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(banco.pedidos));
+  } catch {
+    // Sem localStorage: os pedidos ficam só na memória.
+  }
+}
+
 /** Volta o banco ao estado inicial. Usado antes de cada teste. */
 export function resetarBanco(): void {
   banco.produtos = structuredClone(produtosIniciais);
   banco.usuarios = structuredClone(usuariosIniciais);
+  banco.pedidos = [];
 }
 
 const ATRASO_MS = import.meta.env.MODE === 'test' ? 0 : 400;

@@ -1,6 +1,6 @@
 import { banco, salvarUsuarios, simularRede } from '../mocks/banco';
 import type { UsuarioMock } from '../mocks/usuarios';
-import type { Papel, Usuario } from '../types';
+import type { Endereco, Papel, Usuario } from '../types';
 
 /** Imita o cookie de sessão que o back vai usar: guarda só o id de quem está logado. */
 const CHAVE_SESSAO = 'saigo:sessao';
@@ -24,7 +24,14 @@ function lerSessao(): string | null {
 
 /** Monta o usuário campo a campo, para a senha nunca sair do pseudo banco. */
 function semSenha(u: UsuarioMock): Usuario {
-  return { id: u.id, nome: u.nome, email: u.email, papel: u.papel, criadoEm: u.criadoEm };
+  return {
+    id: u.id,
+    nome: u.nome,
+    email: u.email,
+    papel: u.papel,
+    criadoEm: u.criadoEm,
+    endereco: u.endereco,
+  };
 }
 
 function normalizarEmail(email: string): string {
@@ -84,4 +91,16 @@ export async function buscarUsuarioAtual(): Promise<Usuario | null> {
 export async function sair(): Promise<void> {
   guardarSessao(null);
   await simularRede(null);
+}
+
+/** Guarda o endereço na conta (opção "salvar endereço" do checkout). */
+export async function salvarEndereco(usuarioId: string, endereco: Endereco): Promise<Usuario> {
+  await simularRede(null);
+  const usuario = banco.usuarios.find((u) => u.id === usuarioId);
+  if (!usuario) {
+    throw new Error('Usuário não encontrado.');
+  }
+  usuario.endereco = structuredClone(endereco);
+  salvarUsuarios();
+  return semSenha(usuario);
 }

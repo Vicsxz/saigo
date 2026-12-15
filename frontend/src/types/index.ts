@@ -46,6 +46,7 @@ export interface Pedido {
   clienteId: string;
   itens: ItemPedido[];
   totalCentavos: number;
+  endereco: Endereco;
   status: StatusPedido;
   criadoEm: string;
 }
@@ -60,5 +61,20 @@ export interface Usuario {
   nome: string;
   email: string;
   papel: Papel;
+  endereco?: Endereco;
   criadoEm: string;
+}
+
+// ---------- Endereço ----------
+
+/** Endereço de entrega. O CEP é guardado só com dígitos (ex.: "01310100"). */
+export interface Endereco {
+  destinatario: string;
+  cep: string;
+  rua: string;
+  numero: string;
+  complemento: string;
+  bairro: string;
+  cidade: string;
+  uf: string;
 }
