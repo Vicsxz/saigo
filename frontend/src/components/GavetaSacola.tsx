@@ -130,7 +130,7 @@ function ConteudoSacola() {
             <span>Subtotal</span>
             <span>{formatarPreco(somarSubtotal(linhas))}</span>
           </div>
-          <p className={estilos.nota}>Frete calculado na finalização.</p>
+          <p className={estilos.nota}>Frete grátis.</p>
           <BotaoLink to="/checkout" largo onClick={fechar}>
             Finalizar compra
           </BotaoLink>

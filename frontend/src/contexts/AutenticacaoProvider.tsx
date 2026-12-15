@@ -39,6 +39,12 @@ export function AutenticacaoProvider({ children }: { children: ReactNode }) {
         setUsuario(novo);
         return novo;
       },
+      salvarEndereco: async (endereco) => {
+        if (!usuario) throw new Error('Nenhum usuário logado.');
+        const atualizado = await servico.salvarEndereco(usuario.id, endereco);
+        setUsuario(atualizado);
+        return atualizado;
+      },
       sair: async () => {
         await servico.sair();
         setUsuario(null);

@@ -7,10 +7,12 @@ import { FormCadastro } from './pages/acesso/FormCadastro';
 import { FormEntrar } from './pages/acesso/FormEntrar';
 import { TelaAcesso } from './pages/acesso/TelaAcesso';
 import { Catalogo } from './pages/Catalogo';
+import { Checkout } from './pages/Checkout';
 import { Conta } from './pages/Conta';
 import { Home } from './pages/Home';
 import { NaoEncontrada } from './pages/NaoEncontrada';
 import { PaginaProduto } from './pages/Produto';
+import { PedidoConfirmado } from './pages/PedidoConfirmado';
 
 export default function App() {
   return (
@@ -22,6 +24,22 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="loja" element={<Catalogo />} />
             <Route path="produto/:id" element={<PaginaProduto />} />
+            <Route
+              path="checkout"
+              element={
+                <RotaProtegida papel="cliente">
+                  <Checkout />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="pedido/:id"
+              element={
+                <RotaProtegida papel="cliente">
+                  <PedidoConfirmado />
+                </RotaProtegida>
+              }
+            />
             <Route
               path="conta"
               element={
