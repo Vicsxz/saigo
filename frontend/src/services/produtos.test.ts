@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetarBanco } from '../mocks/banco';
-import { arquivarProduto, buscarProduto, criarProduto, listarProdutos } from './produtos';
+import {
+  arquivarProduto,
+  buscarProduto,
+  criarProduto,
+  listarProdutos,
+  restaurarProduto,
+} from './produtos';
 
 beforeEach(() => {
   resetarBanco();
@@ -61,5 +67,13 @@ describe('isolamento', () => {
     expect(produto).not.toBeNull();
     produto!.precoCentavos = 1;
     expect((await buscarProduto('p1'))?.precoCentavos).toBe(34990);
+  });
+});
+
+describe('restaurarProduto', () => {
+  it('traz de volta um produto arquivado', async () => {
+    await restaurarProduto('p6');
+    const visiveis = await listarProdutos();
+    expect(visiveis.some((p) => p.id === 'p6')).toBe(true);
   });
 });
