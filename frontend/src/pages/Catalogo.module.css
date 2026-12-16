@@ -50,3 +50,32 @@
     gap: var(--espaco-8) var(--espaco-3);
   }
 }
+
+/* ---------- Controles do lojista ---------- */
+
+.infoTopo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espaco-6);
+}
+
+.textoBotao {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.textoBotao:hover {
+  color: var(--cor-destaque);
+}
+
+.editar {
+  margin-top: var(--espaco-2);
+}

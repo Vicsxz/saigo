@@ -19,7 +19,11 @@ export function CardProduto({ produto }: Props) {
         ) : (
           <div className={estilos.semFoto}>Sem foto</div>
         )}
-        {estaEsgotado(produto) && <span className={estilos.selo}>Esgotado</span>}
+        {produto.arquivado ? (
+          <span className={estilos.selo}>Arquivado</span>
+        ) : (
+          estaEsgotado(produto) && <span className={estilos.selo}>Esgotado</span>
+        )}
       </div>
       <h3 className={estilos.nome}>{produto.nome}</h3>
       <p className={estilos.preco}>{formatarPreco(produto.precoCentavos)}</p>

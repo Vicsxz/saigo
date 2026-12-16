@@ -198,3 +198,59 @@
     padding: calc(var(--altura-nav) + var(--espaco-8)) var(--espaco-4) var(--espaco-12);
   }
 }
+
+/* ---------- Controles do lojista ---------- */
+
+.barraLojista {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  padding-bottom: var(--espaco-4);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.arquivado {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.textoBotao {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.textoBotao:hover {
+  color: var(--cor-destaque);
+}
+
+.estoqueLista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.estoqueLista li {
+  display: flex;
+  gap: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  font-size: 0.8rem;
+}
+
+.estoqueLista li span:last-child {
+  color: var(--cor-texto-suave);
+}
