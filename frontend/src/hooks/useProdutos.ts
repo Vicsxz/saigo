@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { listarProdutos } from '../services/produtos';
 import type { Categoria, Produto } from '../types';
 
@@ -8,14 +8,16 @@ interface Resultado {
   erro: string | null;
 }
 
-export function useProdutos(categoria?: Categoria) {
-  const chave = categoria ?? 'todas';
+/** `incluirArquivados` é só para o lojista. `recarregar` busca de novo sem piscar a lista. */
+export function useProdutos(categoria?: Categoria, incluirArquivados = false) {
+  const chave = `${categoria ?? 'todas'}|${incluirArquivados ? 'todos' : 'ativos'}`;
+  const [versao, setVersao] = useState(0);
   const [resultado, setResultado] = useState<Resultado | null>(null);
 
   useEffect(() => {
     let cancelado = false;
 
-    listarProdutos({ categoria })
+    listarProdutos({ categoria, incluirArquivados })
       .then((produtos) => {
         if (!cancelado) setResultado({ chave, produtos, erro: null });
       })
@@ -28,11 +30,13 @@ export function useProdutos(categoria?: Categoria) {
     return () => {
       cancelado = true;
     };
-  }, [categoria, chave]);
+  }, [categoria, incluirArquivados, chave, versao]);
 
-  // Enquanto a resposta guardada não for da categoria atual, está carregando.
+  const recarregar = useCallback(() => setVersao((v) => v + 1), []);
+
+  // Enquanto a resposta guardada não for da busca atual, está carregando.
   if (!resultado || resultado.chave !== chave) {
-    return { produtos: [], carregando: true, erro: null };
+    return { produtos: [], carregando: true, erro: null, recarregar };
   }
-  return { produtos: resultado.produtos, carregando: false, erro: resultado.erro };
+  return { produtos: resultado.produtos, carregando: false, erro: resultado.erro, recarregar };
 }

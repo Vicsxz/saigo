@@ -63,3 +63,7 @@ export async function buscarProdutosPorIds(ids: string[]): Promise<Produto[]> {
   const resultado = banco.produtos.filter((p) => ids.includes(p.id));
   return simularRede(resultado);
 }
+
+export async function restaurarProduto(id: string): Promise<Produto> {
+  return atualizarProduto(id, { arquivado: false });
+}
