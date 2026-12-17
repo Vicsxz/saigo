@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, Outlet, useLocation, useSearchParams } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { useAutenticacao } from '../hooks/useAutenticacao';
 import { useCarrinho } from '../hooks/useCarrinho';
 import { CATEGORIAS } from '../utils/categorias';
 import { GavetaSacola } from './GavetaSacola';
@@ -19,10 +20,18 @@ const LINKS = [
 export function Layout() {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const { usuario, sair } = useAutenticacao();
   const { quantidadeTotal, abrir } = useCarrinho();
   const [menuAberto, setMenuAberto] = useState(false);
   const telaCheia = pathname === '/' || pathname.startsWith('/produto/');
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
+  const ehLojista = usuario?.papel === 'lojista';
+
+  async function sairDaConta() {
+    await sair();
+    navigate('/');
+  }
 
   return (
     <>
@@ -64,12 +73,20 @@ export function Layout() {
         </Link>
 
         <div className={`${estilos.grupo} ${estilos.direita}`}>
-          <Link to="/conta" className={`${estilos.link} ${estilos.soDesktop}`}>
-            Conta
-          </Link>
-          <button type="button" className={estilos.link} onClick={abrir}>
-            Sacola ({quantidadeTotal})
-          </button>
+          {ehLojista ? (
+            <button type="button" className={estilos.link} onClick={sairDaConta}>
+              Sair
+            </button>
+          ) : (
+            <>
+              <Link to="/conta" className={`${estilos.link} ${estilos.soDesktop}`}>
+                Conta
+              </Link>
+              <button type="button" className={estilos.link} onClick={abrir}>
+                Sacola ({quantidadeTotal})
+              </button>
+            </>
+          )}
         </div>
       </header>
 
