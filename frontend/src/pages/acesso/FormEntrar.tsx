@@ -91,13 +91,24 @@ export function FormEntrar({ papel }: Props) {
         {enviando ? 'Entrando…' : 'Entrar'}
       </Botao>
 
-      {!ehLojista && (
+      {ehLojista ? (
         <p className={estilos.alternar}>
-          Ainda não tem conta?
-          <Link to="/cadastrar" state={state}>
-            Criar conta
-          </Link>
+          É cliente?
+          <Link to="/entrar">Entrar como cliente</Link>
         </p>
+      ) : (
+        <>
+          <p className={estilos.alternar}>
+            Ainda não tem conta?
+            <Link to="/cadastrar" state={state}>
+              Criar conta
+            </Link>
+          </p>
+          <p className={estilos.alternar}>
+            É lojista?
+            <Link to="/lojista/entrar">Acesso do lojista</Link>
+          </p>
+        </>
       )}
     </form>
   );
