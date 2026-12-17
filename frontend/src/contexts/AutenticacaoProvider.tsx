@@ -45,6 +45,12 @@ export function AutenticacaoProvider({ children }: { children: ReactNode }) {
         setUsuario(atualizado);
         return atualizado;
       },
+      atualizarPerfil: async (alteracoes) => {
+        if (!usuario) throw new Error('Nenhum usuário logado.');
+        const atualizado = await servico.atualizarPerfil(usuario.id, alteracoes);
+        setUsuario(atualizado);
+        return atualizado;
+      },
       sair: async () => {
         await servico.sair();
         setUsuario(null);
