@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { Link, Outlet, useLocation, useSearchParams } from 'react-router';
 import { useAutenticacao } from '../hooks/useAutenticacao';
 import { useCarrinho } from '../hooks/useCarrinho';
 import { CATEGORIAS } from '../utils/categorias';
+import { Avatar } from './Avatar';
+import { GavetaPerfil } from './GavetaPerfil';
 import { GavetaSacola } from './GavetaSacola';
 import { IconeMenu } from './icones/IconeMenu';
 import estilos from './Layout.module.css';
@@ -20,18 +22,13 @@ const LINKS = [
 export function Layout() {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const { usuario, sair } = useAutenticacao();
+  const { usuario, carregando } = useAutenticacao();
   const { quantidadeTotal, abrir } = useCarrinho();
   const [menuAberto, setMenuAberto] = useState(false);
+  const [perfilAberto, setPerfilAberto] = useState(false);
   const telaCheia = pathname === '/' || pathname.startsWith('/produto/');
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
   const ehLojista = usuario?.papel === 'lojista';
-
-  async function sairDaConta() {
-    await sair();
-    navigate('/');
-  }
 
   return (
     <>
@@ -72,23 +69,35 @@ export function Layout() {
           saigo
         </Link>
 
-        <div className={`${estilos.grupo} ${estilos.direita}`}>
-          {ehLojista ? (
-            <button type="button" className={estilos.link} onClick={sairDaConta}>
-              Sair
+        {/* O espaço à direita é reservado para o botão de perfil, que fica fora do header. */}
+        <div className={`${estilos.grupo} ${estilos.direita} ${estilos.reservaPerfil}`}>
+          {!ehLojista && (
+            <button type="button" className={estilos.link} onClick={abrir}>
+              Sacola ({quantidadeTotal})
             </button>
-          ) : (
-            <>
-              <Link to="/conta" className={`${estilos.link} ${estilos.soDesktop}`}>
-                Conta
-              </Link>
-              <button type="button" className={estilos.link} onClick={abrir}>
-                Sacola ({quantidadeTotal})
-              </button>
-            </>
           )}
         </div>
       </header>
+
+      {/* Fora do header: ele usa mix-blend-mode e deixaria a foto com as cores invertidas. */}
+      {!carregando && (
+        <div className={estilos.perfilFixo}>
+          {usuario ? (
+            <button
+              type="button"
+              className={estilos.perfilBotao}
+              onClick={() => setPerfilAberto(true)}
+              aria-label="Abrir perfil"
+            >
+              <Avatar usuario={usuario} />
+            </button>
+          ) : (
+            <Link to="/entrar" className={estilos.perfilBotao} aria-label="Entrar">
+              <Avatar usuario={null} />
+            </Link>
+          )}
+        </div>
+      )}
 
       <main className={telaCheia ? estilos.conteudoHome : estilos.conteudo}>
         <Outlet />
@@ -101,6 +110,7 @@ export function Layout() {
         ativo={categoriaAtual}
       />
       <GavetaSacola />
+      {usuario && <GavetaPerfil aberta={perfilAberto} onFechar={() => setPerfilAberto(false)} />}
     </>
   );
 }

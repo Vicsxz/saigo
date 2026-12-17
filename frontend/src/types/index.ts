@@ -62,6 +62,7 @@ export interface Usuario {
   email: string;
   papel: Papel;
   endereco?: Endereco;
+  foto?: string;
   criadoEm: string;
 }
 

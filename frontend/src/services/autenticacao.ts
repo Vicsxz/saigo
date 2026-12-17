@@ -31,6 +31,7 @@ function semSenha(u: UsuarioMock): Usuario {
     papel: u.papel,
     criadoEm: u.criadoEm,
     endereco: u.endereco,
+    foto: u.foto,
   };
 }
 
@@ -101,6 +102,35 @@ export async function salvarEndereco(usuarioId: string, endereco: Endereco): Pro
     throw new Error('Usuário não encontrado.');
   }
   usuario.endereco = structuredClone(endereco);
+  salvarUsuarios();
+  return semSenha(usuario);
+}
+
+/** `foto` é uma data URL já reduzida; null tira a foto. Campos ausentes não mudam. */
+export interface AlteracoesPerfil {
+  nome?: string;
+  foto?: string | null;
+}
+
+export async function atualizarPerfil(
+  usuarioId: string,
+  alteracoes: AlteracoesPerfil,
+): Promise<Usuario> {
+  await simularRede(null);
+  const usuario = banco.usuarios.find((u) => u.id === usuarioId);
+  if (!usuario) {
+    throw new Error('Usuário não encontrado.');
+  }
+
+  if (alteracoes.nome !== undefined) {
+    const nome = alteracoes.nome.trim();
+    if (nome.length < 2) throw new Error('Informe seu nome.');
+    usuario.nome = nome;
+  }
+
+  if (alteracoes.foto === null) delete usuario.foto;
+  else if (alteracoes.foto !== undefined) usuario.foto = alteracoes.foto;
+
   salvarUsuarios();
   return semSenha(usuario);
 }

@@ -132,3 +132,44 @@
       var(--espaco-12);
   }
 }
+
+/* ---------- Botão de perfil (redondo, fora do header por causa do blend) ---------- */
+
+.reservaPerfil {
+  padding-right: 52px; /* 36px do botão + 16px de respiro */
+}
+
+.perfilFixo {
+  position: fixed;
+  top: calc(var(--altura-aviso) + (var(--altura-nav) - 36px) / 2);
+  right: var(--espaco-8);
+  z-index: 21;
+}
+
+.perfilBotao {
+  display: grid;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--cor-sobre-foto);
+  transition: box-shadow 0.25s;
+}
+
+.perfilBotao:hover {
+  box-shadow: 0 0 0 2px var(--cor-destaque);
+}
+
+@media (max-width: 1024px) {
+  .perfilFixo {
+    right: var(--espaco-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .perfilFixo {
+    right: var(--espaco-4);
+  }
+}
