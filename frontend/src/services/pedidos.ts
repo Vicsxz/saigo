@@ -1,5 +1,5 @@
 import { banco, salvarPedidos, simularRede } from '../mocks/banco';
-import type { Endereco, ItemCarrinho, ItemPedido, Pedido } from '../types';
+import type { Endereco, ItemCarrinho, ItemPedido, Pedido, StatusPedido } from '../types';
 import {
   calcularTotal,
   enderecoValido,
@@ -7,6 +7,7 @@ import {
   verificarEstoque,
   type ProblemaEstoque,
 } from '../utils/checkout';
+import { podeMudarStatus } from '../utils/statusPedido';
 
 /** Lançado quando algum item da sacola não tem mais estoque na hora de confirmar. */
 export class ErroEstoque extends Error {
@@ -81,4 +82,64 @@ export async function listarPedidosDoCliente(clienteId: string): Promise<Pedido[
 export async function buscarPedido(id: string, clienteId: string): Promise<Pedido | null> {
   const pedido = banco.pedidos.find((p) => p.id === id && p.clienteId === clienteId) ?? null;
   return simularRede(pedido);
+}
+
+// ---------- Lojista ----------
+
+function exigirLojista(lojistaId: string): void {
+  const lojista = banco.usuarios.find((u) => u.id === lojistaId && u.papel === 'lojista');
+  if (!lojista) throw new Error('Só o lojista pode ver e alterar todos os pedidos.');
+}
+
+/** Pedido visto pelo lojista: traz também quem comprou. */
+export interface PedidoDoLojista extends Pedido {
+  cliente: { nome: string; email: string } | null;
+}
+
+/** Todos os pedidos da loja, do mais novo para o mais antigo. */
+export async function listarTodosPedidos(lojistaId: string): Promise<PedidoDoLojista[]> {
+  exigirLojista(lojistaId);
+
+  const resultado = banco.pedidos
+    .map((pedido) => {
+      const cliente = banco.usuarios.find((u) => u.id === pedido.clienteId);
+      return {
+        ...pedido,
+        cliente: cliente ? { nome: cliente.nome, email: cliente.email } : null,
+      };
+    })
+    .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
+  return simularRede(resultado);
+}
+
+/**
+ * Muda o status de um pedido, só nas etapas permitidas (pago, enviado, entregue).
+ * Cancelar devolve ao estoque as unidades que o pedido tinha baixado.
+ */
+export async function atualizarStatusPedido(
+  lojistaId: string,
+  pedidoId: string,
+  novoStatus: StatusPedido,
+): Promise<Pedido> {
+  await simularRede(null);
+  exigirLojista(lojistaId);
+
+  const pedido = banco.pedidos.find((p) => p.id === pedidoId);
+  if (!pedido) throw new Error('Pedido não encontrado.');
+  if (!podeMudarStatus(pedido.status, novoStatus)) {
+    throw new Error('Esta mudança de status não é permitida.');
+  }
+
+  if (novoStatus === 'cancelado') {
+    for (const item of pedido.itens) {
+      const produto = banco.produtos.find((p) => p.id === item.produtoId);
+      if (produto) {
+        produto.estoque[item.tamanho] = (produto.estoque[item.tamanho] ?? 0) + item.quantidade;
+      }
+    }
+  }
+
+  pedido.status = novoStatus;
+  salvarPedidos();
+  return structuredClone(pedido);
 }
