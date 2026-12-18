@@ -29,6 +29,7 @@ export function Layout() {
   const telaCheia = pathname === '/' || pathname.startsWith('/produto/');
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
   const ehLojista = usuario?.papel === 'lojista';
+  const naPaginaPedidos = pathname === '/lojista/pedidos';
 
   return (
     <>
@@ -71,7 +72,15 @@ export function Layout() {
 
         {/* O espaço à direita é reservado para o botão de perfil, que fica fora do header. */}
         <div className={`${estilos.grupo} ${estilos.direita} ${estilos.reservaPerfil}`}>
-          {!ehLojista && (
+          {ehLojista ? (
+            <Link
+              to="/lojista/pedidos"
+              className={naPaginaPedidos ? `${estilos.link} ${estilos.ativo}` : estilos.link}
+              aria-current={naPaginaPedidos ? 'page' : undefined}
+            >
+              Pedidos
+            </Link>
+          ) : (
             <button type="button" className={estilos.link} onClick={abrir}>
               Sacola ({quantidadeTotal})
             </button>

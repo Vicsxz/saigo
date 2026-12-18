@@ -1,0 +1,245 @@
+.topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--espaco-6);
+  padding-bottom: var(--espaco-4);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.titulo {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1;
+}
+
+.contagem,
+.aviso {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.erro {
+  color: var(--cor-erro);
+}
+
+/* ---------- Filtros ---------- */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-8);
+}
+
+.filtro {
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.filtro:hover {
+  border-color: var(--cor-texto);
+}
+
+.filtroAtivo {
+  background: var(--cor-texto);
+  border-color: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+/* ---------- Lista ---------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.pedido {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    'codigo status total'
+    'meta   meta   meta';
+  gap: var(--espaco-1) var(--espaco-6);
+  align-items: baseline;
+  padding: var(--espaco-4) 0;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s;
+}
+
+.resumo::-webkit-details-marker {
+  display: none;
+}
+
+.resumo:hover {
+  color: var(--cor-destaque);
+}
+
+.codigo {
+  grid-area: codigo;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.status {
+  grid-area: status;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pago {
+  color: var(--cor-destaque);
+}
+
+.enviado {
+  color: var(--cor-texto);
+}
+
+.entregue {
+  color: var(--cor-texto-suave);
+}
+
+.cancelado {
+  color: var(--cor-texto-suave);
+  text-decoration: line-through;
+}
+
+.total {
+  grid-area: total;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.meta {
+  grid-area: meta;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Detalhes do pedido ---------- */
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+  padding: var(--espaco-4) 0 var(--espaco-8);
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-8) var(--espaco-16);
+}
+
+.subtitulo {
+  margin: 0 0 var(--espaco-2);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.texto {
+  margin: 0 0 var(--espaco-6);
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  padding: var(--espaco-3) 0;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.85rem;
+}
+
+.valor {
+  white-space: nowrap;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-6);
+}
+
+.confirmacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-4);
+  font-size: 0.85rem;
+  color: var(--cor-destaque);
+}
+
+.textoBotao {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.textoBotao:hover:not(:disabled) {
+  color: var(--cor-destaque);
+}
+
+.textoBotao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.final {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.erroAcao {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .colunas {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
+  }
+}

@@ -11,8 +11,9 @@ import { Checkout } from './pages/Checkout';
 import { Conta } from './pages/Conta';
 import { Home } from './pages/Home';
 import { NaoEncontrada } from './pages/NaoEncontrada';
-import { PaginaProduto } from './pages/Produto';
 import { PedidoConfirmado } from './pages/PedidoConfirmado';
+import { PedidosLojista } from './pages/PedidosLojista';
+import { PaginaProduto } from './pages/Produto';
 
 export default function App() {
   return (
@@ -45,6 +46,14 @@ export default function App() {
               element={
                 <RotaProtegida papel="cliente">
                   <Conta />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="lojista/pedidos"
+              element={
+                <RotaProtegida papel="lojista">
+                  <PedidosLojista />
                 </RotaProtegida>
               }
             />
