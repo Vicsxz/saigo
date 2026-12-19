@@ -14,7 +14,7 @@ export function TelaAcesso() {
   // Quem já está logado sai daqui: volta para onde queria ir ou para a página do seu papel.
   if (usuario) {
     const de = (state as { de?: string } | null)?.de;
-    const inicio = usuario.papel === 'lojista' ? '/loja' : '/conta';
+    const inicio = usuario.papel === 'lojista' ? '/lojista/painel' : '/conta';
     return <Navigate to={de ?? inicio} replace />;
   }
 

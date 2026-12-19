@@ -41,3 +41,11 @@
     --altura-nav: 56px;
   }
 }
+
+/* Painel do lojista: fundo dos cards e cores das variações (o verde só aparece em números). */
+:root {
+  --cor-cartao: #fbfaf7;
+  --cor-positivo: #2e6b45;
+  --cor-positivo-fundo: #e3eee6;
+  --cor-negativo-fundo: #f3dfe2;
+}
