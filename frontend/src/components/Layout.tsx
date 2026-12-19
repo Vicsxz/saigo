@@ -19,6 +19,16 @@ const LINKS = [
   })),
 ];
 
+/** Só o lojista vê: no computador ficam na navbar, no celular entram no menu lateral. */
+const LINKS_LOJISTA = [
+  { valor: 'painel', rotulo: 'Painel', para: '/lojista/painel' },
+  { valor: 'pedidos', rotulo: 'Pedidos', para: '/lojista/pedidos' },
+];
+
+function classes(...partes: Array<string | false | undefined>): string {
+  return partes.filter(Boolean).join(' ');
+}
+
 export function Layout() {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
@@ -29,7 +39,10 @@ export function Layout() {
   const telaCheia = pathname === '/' || pathname.startsWith('/produto/');
   const categoriaAtual = pathname === '/loja' ? (params.get('categoria') ?? 'todas') : null;
   const ehLojista = usuario?.papel === 'lojista';
-  const naPaginaPedidos = pathname === '/lojista/pedidos';
+
+  const linksMenu = ehLojista ? [...LINKS, ...LINKS_LOJISTA] : LINKS;
+  const ativoNoMenu =
+    categoriaAtual ?? LINKS_LOJISTA.find((link) => link.para === pathname)?.valor ?? null;
 
   return (
     <>
@@ -73,13 +86,19 @@ export function Layout() {
         {/* O espaço à direita é reservado para o botão de perfil, que fica fora do header. */}
         <div className={`${estilos.grupo} ${estilos.direita} ${estilos.reservaPerfil}`}>
           {ehLojista ? (
-            <Link
-              to="/lojista/pedidos"
-              className={naPaginaPedidos ? `${estilos.link} ${estilos.ativo}` : estilos.link}
-              aria-current={naPaginaPedidos ? 'page' : undefined}
-            >
-              Pedidos
-            </Link>
+            LINKS_LOJISTA.map((link) => {
+              const ativo = pathname === link.para;
+              return (
+                <Link
+                  key={link.valor}
+                  to={link.para}
+                  className={classes(estilos.link, estilos.soDesktop, ativo && estilos.ativo)}
+                  aria-current={ativo ? 'page' : undefined}
+                >
+                  {link.rotulo}
+                </Link>
+              );
+            })
           ) : (
             <button type="button" className={estilos.link} onClick={abrir}>
               Sacola ({quantidadeTotal})
@@ -115,8 +134,8 @@ export function Layout() {
       <MenuMobile
         aberto={menuAberto}
         onFechar={() => setMenuAberto(false)}
-        links={LINKS}
-        ativo={categoriaAtual}
+        links={linksMenu}
+        ativo={ativoNoMenu}
       />
       <GavetaSacola />
       {usuario && <GavetaPerfil aberta={perfilAberto} onFechar={() => setPerfilAberto(false)} />}

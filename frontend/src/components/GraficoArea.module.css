@@ -1,0 +1,89 @@
+.grafico {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espaco-3);
+}
+
+.eixoY {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-suave);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.plano {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 28px; /* espaço dos rótulos de baixo */
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+  color: var(--cor-destaque);
+}
+
+.guia {
+  stroke: var(--cor-borda);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.linha {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Faixas invisíveis por cima do gráfico: dão o tooltip de cada dia e a linha-guia ao passar o mouse. */
+.alvos {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200px;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alvo {
+  flex: 1;
+  transition: background-color 0.15s;
+}
+
+.alvo:hover {
+  background: rgb(26 26 26 / 0.05);
+}
+
+.rotulosX {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 20px;
+}
+
+.rotuloX {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+}
+
+.rotuloX:first-child {
+  transform: none;
+}
+
+.rotuloX:last-child {
+  transform: translateX(-100%);
+}

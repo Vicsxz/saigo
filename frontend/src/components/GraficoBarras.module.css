@@ -1,0 +1,71 @@
+.grafico {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espaco-3);
+}
+
+.eixoY {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  padding-bottom: 28px; /* mesma altura dos rótulos de baixo, para o zero alinhar com a base */
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-suave);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: 200px;
+  min-width: 0;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.area {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.barra {
+  width: calc(100% - 4px);
+  margin: 0 2px;
+  min-height: 2px;
+  background: var(--cor-borda);
+  transition:
+    height 0.4s ease,
+    background-color 0.2s;
+}
+
+.coluna:last-child .barra {
+  background: var(--cor-destaque);
+}
+
+.coluna:hover .barra {
+  background: var(--cor-texto);
+}
+
+.rotulo {
+  height: 28px;
+  padding-top: var(--espaco-2);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+}

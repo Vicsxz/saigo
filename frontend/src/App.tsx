@@ -11,6 +11,7 @@ import { Checkout } from './pages/Checkout';
 import { Conta } from './pages/Conta';
 import { Home } from './pages/Home';
 import { NaoEncontrada } from './pages/NaoEncontrada';
+import { PainelLojista } from './pages/PainelLojista';
 import { PedidoConfirmado } from './pages/PedidoConfirmado';
 import { PedidosLojista } from './pages/PedidosLojista';
 import { PaginaProduto } from './pages/Produto';
@@ -46,6 +47,14 @@ export default function App() {
               element={
                 <RotaProtegida papel="cliente">
                   <Conta />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="lojista/painel"
+              element={
+                <RotaProtegida papel="lojista">
+                  <PainelLojista />
                 </RotaProtegida>
               }
             />
